@@ -45,6 +45,9 @@ const papers = defineCollection({
         // Show an AI disclaimer before the abstract, for papers written with AI
         // rather than by the author.
         ai: z.boolean().default(false),
+        // Whether this entry is a note (e.g. an exposition) rather than a paper.
+        // Notes written with AI are grouped as AI manuscripts on the papers page.
+        note: z.boolean().default(false),
         // Show a citation section on the paper's page. When true, the citation is
         // generated automatically from the fields above, unless a manual
         // `citation` is provided below. Leave unset/false for pieces that should

@@ -9,6 +9,8 @@ pdf: '/papers/subpoly_rewrite.pdf'
 cite: false
 # Show the AI disclaimer before the abstract.
 ai: true
+# This is an expository note rather than a paper.
+note: true
 ---
 
 ## Abstract

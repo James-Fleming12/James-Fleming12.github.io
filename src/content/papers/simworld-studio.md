@@ -24,6 +24,8 @@ links:
       url: https://doi.org/10.48550/arXiv.2605.09423
 # Canonical URL used in citations; defaults to the paper's page on this site.
 url: https://arxiv.org/abs/2605.09423
+# This is a paper, not a note.
+note: false
 # `cite: true` shows the citation section. Citations are generated
 # automatically, but can be overridden with a manual `citation` block like the
 # one below (used here for the arXiv-specific venue).

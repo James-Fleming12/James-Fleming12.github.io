@@ -9,6 +9,21 @@ import FormattedDate from '../../components/FormattedDate.astro';
 const papers = (await getCollection('papers')).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+const categories = [
+    {
+        title: 'Papers',
+        papers: papers.filter((paper) => !paper.data.note),
+    },
+    {
+        title: 'Notes',
+        papers: papers.filter((paper) => paper.data.note && !paper.data.ai),
+    },
+    {
+        title: 'AI Manuscripts',
+        papers: papers.filter((paper) => paper.data.note && paper.data.ai),
+    },
+];
 ---
 
 <!doctype html>
@@ -18,6 +33,16 @@ const papers = (await getCollection('papers')).sort(
         <style>
             main {
                 width: 960px;
+            }
+            .category + .category {
+                margin-top: 2.5rem;
+            }
+            .category h2 {
+                margin: 0 0 1rem;
+                padding-bottom: 0.5rem;
+                color: var(--heading);
+                text-align: center;
+                border-bottom: 1px solid var(--border);
             }
             ul {
                 display: flex;
@@ -33,14 +58,6 @@ const papers = (await getCollection('papers')).sort(
             }
             ul li * {
                 text-decoration: none;
-            }
-            ul li:first-child {
-                width: 100%;
-                margin-bottom: 1rem;
-                text-align: center;
-            }
-            ul li:first-child .title {
-                font-size: 2.369rem;
             }
             .title {
                 margin: 0;
@@ -65,12 +82,6 @@ const papers = (await getCollection('papers')).sort(
                     width: 100%;
                     text-align: center;
                 }
-                ul li:first-child {
-                    margin-bottom: 0;
-                }
-                ul li:first-child .title {
-                    font-size: 1.563em;
-                }
             }
         </style>
     </head>
@@ -79,21 +90,30 @@ const papers = (await getCollection('papers')).sort(
         <main>
             <section>
                 {papers.length === 0 && <p>No papers yet — check back soon.</p>}
-                <ul>
-                    {
-                        papers.map((paper) => (
-                            <li>
-                                <a href={`/papers/${paper.id}/`}>
-                                    <h4 class="title">{paper.data.title}</h4>
-                                    <p class="authors">{paper.data.authors.join(', ')}</p>
-                                    <p class="date">
-                                        <FormattedDate date={paper.data.pubDate} />
-                                    </p>
-                                </a>
-                            </li>
-                        ))
-                    }
-                </ul>
+                {
+                    categories.map((category) =>
+                        category.papers.length > 0 ? (
+                            <section class="category">
+                                <h2>{category.title}</h2>
+                                <ul>
+                                    {category.papers.map((paper) => (
+                                        <li>
+                                            <a href={`/papers/${paper.id}/`}>
+                                                <h3 class="title">{paper.data.title}</h3>
+                                                <p class="authors">
+                                                    {paper.data.authors.join(', ')}
+                                                </p>
+                                                <p class="date">
+                                                    <FormattedDate date={paper.data.pubDate} />
+                                                </p>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        ) : null,
+                    )
+                }
             </section>
         </main>
         <Footer />
